@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Casita Feliz - Gestión de Inventario</title>
+    <meta name="description" content="Sistema de gestión de inventario para Casita Feliz">
+    <meta name="keywords" content="inventario, stock, productos, gestión">
+    <meta property="og:title" content="Casita Feliz - Gestión de Inventario">
+    <meta property="og:description" content="Sistema de gestión de inventario para Casita Feliz">
+    <meta name="twitter:title" content="Casita Feliz - Gestión de Inventario">
+    <meta name="twitter:description" content="Sistema de gestión de inventario para Casita Feliz">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #e0f2fe;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --bg-main: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+        
+        :root[data-theme="dark"] {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e3a5f;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --bg-main: #1f2937;
+            --bg-secondary: #111827;
+            --border-color: #374151;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+        }
+    }
+
+    @layer base {
+        * {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+    }
+
+    @layer components {
+        .btn {
+            @apply px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg font-medium transition-all duration-200 text-sm sm:text-base;
+        }
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white hover:opacity-90;
+        }
+        .btn-secondary {
+            @apply bg-[var(--secondary-color)] text-[var(--text-primary)] hover:opacity-80;
+        }
+        .input-field {
+            @apply w-full px-3 sm:px-4 py-2.5 sm:py-3 border border-[var(--border-color)] rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] focus:border-transparent text-sm sm:text-base bg-[var(--bg-main)] text-[var(--text-primary)];
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel" src="components/Logo.js"></script>
+    <script type="text/babel" src="components/ThemeToggle.js"></script>
+    <script type="text/babel" src="components/Navigation.js"></script>
+    <script type="text/babel" src="components/CategoryManager.js"></script>
+    <script type="text/babel" src="components/ProductCard.js"></script>
+    <script type="text/babel" src="components/ProductForm.js"></script>
+    <script type="text/babel" src="components/ProductEdit.js"></script>
+    <script type="text/babel" src="components/Notification.js"></script>
+    <script type="text/babel" src="utils/storage.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
